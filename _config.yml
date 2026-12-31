@@ -1,2 +1,4 @@
 title: SpeakinTones
 description: Practise the four tones of Mandarin Chinese.
+exclude:
+  - scripts

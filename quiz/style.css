@@ -1,0 +1,138 @@
+:root {
+  color-scheme: dark;
+  --bg: #000;
+  --card: #1c1c1e;
+  --tile: #262628;
+  --control: #39393d;
+  --text: #fff;
+  --dim: #a1a1a8;
+  --line: #48484c;
+  --action: #0a7cff;
+  --action-text: #5cabff;
+  --tone1: #5b8cff;
+  --tone2: #3ecf8e;
+  --tone3: #f2b84b;
+  --tone4: #ef6a6a;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0 auto;
+  max-width: 480px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: max(12px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  text-align: center;
+}
+
+header img { display: block; width: 190px; height: auto; margin: 0 auto; }
+main { flex: 1; }
+section { display: flex; flex-direction: column; gap: 16px; }
+
+h1, h2, .big {
+  font-family: ui-rounded, "SF Pro Rounded", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  text-wrap: balance;
+}
+h1 { margin: 12px 0 0; font-size: 34px; line-height: 1.15; outline: none; }
+h2 { margin: 0 0 14px; font-size: 16px; font-weight: 600; color: var(--dim); }
+h2.big { font-size: 23px; line-height: 1.2; color: var(--text); margin-bottom: 8px; }
+p { margin: 0; }
+.lede { color: var(--dim); text-wrap: pretty; }
+.hint { font-size: 14px; color: var(--dim); }
+.keys { display: none; }
+@media (hover: hover) and (pointer: fine) { .keys { display: block; } }
+
+.card { background: var(--card); border-radius: 24px; padding: 20px 16px; }
+
+button, .primary { font: inherit; border: 0; cursor: pointer; color: inherit; text-decoration: none; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+.primary, .secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+}
+.primary { width: 100%; min-height: 56px; background: var(--action); color: #fff; font-weight: 600; }
+.secondary { background: var(--control); color: var(--action-text); }
+.secondary svg { width: 15px; fill: currentColor; }
+.row { display: flex; gap: 12px; }
+.row > * { flex: 1; padding: 0 8px; }
+
+/* Tone tiles, drawn like the ones in the iOS app. */
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.tile { position: relative; background: none; padding: 0; border-radius: 14px; font-size: 15px; line-height: 1.3; color: var(--dim); }
+.tile .plot {
+  display: block;
+  margin-bottom: 7px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: var(--tile);
+  aspect-ratio: 1;
+}
+.tile svg { display: block; width: 100%; height: 100%; }
+.tile .grid { stroke: var(--line); stroke-width: 1; }
+.tile .curve { fill: none; stroke: #8e8e93; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.tile small { display: block; font-size: 13px; min-height: 1.3em; }
+button.tile:not([aria-disabled="true"]):hover .plot { background: #323235; }
+button.tile:not([aria-disabled="true"]):active .plot { transform: scale(.96); }
+button.tile[aria-disabled="true"] { cursor: default; }
+.tile.lit { color: var(--text); }
+.tile.lit .plot { background: color-mix(in srgb, var(--tone) 16%, var(--card)); }
+.tile.lit .curve { stroke: var(--tone); stroke-width: 8; filter: drop-shadow(0 0 5px var(--tone)); }
+.tile.answer .plot { border-color: var(--tone); }
+.tile.answer .curve { stroke-dasharray: 1; animation: draw .5s ease-out; }
+.tile.wrong { color: var(--text); }
+.tile.wrong .plot { border: 2px dashed #8e8e93; }
+.badge {
+  position: absolute; top: -8px; right: -6px; width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--tone2); color: #06281a; box-shadow: 0 0 0 3px var(--card);
+}
+.badge.no { background: var(--tone4); color: #330808; }
+.badge svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+.progress { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; margin-top: 8px; }
+.progress i { height: 6px; border-radius: 3px; background: var(--control); }
+.progress i.now { background: #fff; }
+.progress i.right { background: var(--tone2); }
+.progress i.miss { background: var(--tone4); }
+
+.prompt h1 { margin: 0 0 14px; font-size: 68px; line-height: 1.2; font-weight: 600; }
+h2.yes { color: var(--tone2); }
+h2.no { color: var(--tone4); }
+.verdict { margin-top: 10px; min-height: 2.9em; display: grid; place-items: center; font-weight: 600; text-wrap: balance; }
+#next { visibility: hidden; }
+#next.ready { visibility: visible; }
+
+#missed { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+#missed button { width: 100%; justify-content: flex-start; text-align: left; padding: 8px 18px; border-radius: 16px; background: var(--tile); }
+#missed b { color: var(--text); font-size: 22px; min-width: 3.4em; }
+#missed span { color: var(--dim); font-size: 15px; }
+
+.pitch { border: 1px solid color-mix(in srgb, var(--tone3) 55%, transparent); padding: 24px 20px; }
+.pitch p { color: var(--dim); }
+#app-link { margin-top: 16px; }
+.qr { display: none; margin-top: 18px; align-items: center; justify-content: center; gap: 16px; text-align: left; font-size: 15px; color: var(--dim); }
+.qr img { border-radius: 12px; }
+.qr span { max-width: 11em; }
+@media (hover: hover) and (pointer: fine) { .qr { display: flex; } }
+
+.credits { list-style: none; padding: 0; text-align: left; }
+.credits li { padding: 12px 0; border-bottom: 1px solid var(--tile); font-size: 15px; color: var(--dim); overflow-wrap: anywhere; }
+.credits b { color: var(--text); font-size: 18px; margin-right: 6px; }
+a { color: var(--action-text); }
+.credits a { margin-right: 14px; }
+footer { padding-top: 28px; font-size: 14px; color: var(--dim); display: grid; gap: 6px; }
+footer a { margin: 0 8px; display: inline-block; padding: 6px 0; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
