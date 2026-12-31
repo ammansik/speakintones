@@ -1,9 +1,5 @@
 "use strict";
 
-// Paste the App Store link here once the app is live. While it is empty the
-// result screen says the app is coming soon.
-const APP_STORE_URL = "";
-
 const ROUND_LENGTH = 10;
 const TONES = [1, 2, 3, 4];
 const SHAPES = { 1: "high and level", 2: "rising", 3: "dips then rises", 4: "falling" };
@@ -256,14 +252,6 @@ function startApp() {
     tile.classList.add("lit");
     tile.addEventListener("click", () => play(clip));
     $("intro-tiles").append(tile);
-  }
-
-  if (APP_STORE_URL) {
-    $("app-link").append(Object.assign(document.createElement("a"), {
-      href: APP_STORE_URL, className: "primary button", textContent: "Get it on the App Store",
-    }));
-  } else {
-    $("app-link").innerHTML = '<p class="soon">Coming soon for iPhone and iPad</p>';
   }
 
   $("start-btn").addEventListener("click", startRound);
