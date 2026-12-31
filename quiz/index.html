@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mandarin Tone Quiz: can you hear the four tones? | SpeakinTones</title>
+<meta name="description" content="Free Mandarin tone listening quiz. Hear a native speaker, pick the tone, and find out which of the four tones you mix up.">
+<link rel="canonical" href="https://ammansik.github.io/speakintones/quiz/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Can you hear the four Mandarin tones?">
+<meta property="og:description" content="Ten native recordings, four tones. Find out which ones you mix up.">
+<meta property="og:url" content="https://ammansik.github.io/speakintones/quiz/">
+<meta property="og:image" content="https://ammansik.github.io/speakintones/quiz/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="./" aria-label="SpeakinTones Mandarin tone quiz, start page"><img src="img/wordmark.webp" width="720" height="246" alt="SpeakinTones Mandarin"></a>
+</header>
+
+<main>
+  <noscript><p class="lede">This quiz needs JavaScript to play the recordings.</p></noscript>
+
+  <section id="start" hidden>
+    <h1 tabindex="-1">Can you hear the four tones?</h1>
+    <p class="lede">Listen to a native speaker say a syllable, then pick the tone you heard. Ten questions, about two minutes.</p>
+    <div class="card">
+      <h2>Tap a tone to hear it</h2>
+      <div class="tiles" id="intro-tiles"></div>
+    </div>
+    <button class="primary" id="start-btn" type="button">Start the quiz</button>
+  </section>
+
+  <section id="question" hidden>
+    <div class="progress" id="progress" role="img"></div>
+    <div class="card prompt">
+      <h1 id="syllable" tabindex="-1"></h1>
+      <button class="secondary" id="replay" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .8.8 1.2 1.4.8l9.4-6.2c.6-.4.6-1.2 0-1.6L4.4 1C3.8.6 3 1 3 1.8z"/></svg>Hear it again</button>
+    </div>
+    <div class="card">
+      <h2 id="ask">Which tone did you hear?</h2>
+      <div class="tiles" id="answer-tiles"></div>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+    </div>
+    <button class="primary" id="next" type="button">Next</button>
+    <p class="hint keys">Keys: 1–4 to answer, R to replay, Enter for next</p>
+  </section>
+
+  <section id="result" hidden>
+    <h1 id="score" tabindex="-1"></h1>
+    <p class="lede" id="insight"></p>
+    <div class="card">
+      <h2>Your ear, tone by tone</h2>
+      <div class="tiles" id="result-tiles"></div>
+    </div>
+    <div class="card" id="missed-card">
+      <h2>Listen again to the ones you missed</h2>
+      <ul id="missed"></ul>
+    </div>
+    <div class="card pitch">
+      <h2 class="big">That was listening. Can you say them?</h2>
+      <p>The SpeakinTones app listens to you say each syllable and shows which tone you actually produced.</p>
+      <div id="app-link"></div>
+    </div>
+    <div class="row">
+      <button class="secondary" id="again" type="button">Play again</button>
+      <button class="secondary" id="share" type="button">Share score</button>
+    </div>
+    <p class="hint" id="share-status" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer>
+  <p>The quiz never uses your microphone, and it doesn't save your answers.</p>
+  <p><a href="credits.html">Audio credits</a> <a href="../">About the app</a></p>
+</footer>
+
+<audio id="player" preload="auto"></audio>
+<script src="clips.js"></script>
+<script src="quiz.js"></script>
+</body>
+</html>
